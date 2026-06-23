@@ -8,4 +8,5 @@ function required(name: string): string {
 
 export const env = {
   PORT: Number(process.env.PORT ?? 3000),
+  DATABASE_URL: required("DATABASE_URL"),
 }
