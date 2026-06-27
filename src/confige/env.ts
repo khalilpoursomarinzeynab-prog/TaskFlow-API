@@ -9,4 +9,8 @@ function required(name: string): string {
 export const env = {
   PORT: Number(process.env.PORT ?? 3000),
   DATABASE_URL: required("DATABASE_URL"),
+      JWT_ACCESS_SECRET: required("JWT_ACCESS_SECRET"),
+    JWT_REFRESH_SECRET: required("JWT_REFRESH_SECRET"),
+    JWT_ACCESS_EXPIRES_IN: process.env.JWT_ACCESS_EXPIRES_IN ?? 15,
+    JWT_REFRESH_EXPIRES_IN: process.env.JWT_REFRESH_EXPIRES_IN ?? "7d"
 }
