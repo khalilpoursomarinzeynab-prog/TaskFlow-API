@@ -1,8 +1,8 @@
 import bcrypt from "bcrypt"
 import jwt , {SignOptions }from "jsonwebtoken"
-import { prisma }  from "../confige/prisma"
+import { prisma }  from "../config/prisma"
 import { AppError } from "../utiles/AppError"
-import { env } from "../confige/env"
+import { env } from "../config/env"
 
 
 
