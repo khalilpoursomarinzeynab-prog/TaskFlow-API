@@ -25,6 +25,7 @@ app.use(cookieParser());
 
 //rout-level middleware
 app.use("/auth" , authRouter)
+app.use("/tasks" , tasksRouter)
 
 //errorHandler middleware
 app.use(notFound);
