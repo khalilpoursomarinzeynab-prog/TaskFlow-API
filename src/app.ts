@@ -9,9 +9,12 @@ import cookieParser from "cookie-parser"
 import { authRouter } from "./routes/auth.rout";
 import { notFound } from "./middlewares/notFound";
 import { errorHandler } from "./middlewares/errorHandler";
+import { usersRouter } from "./routes/users.rout";
+
 
 //test for connect to db correctlly
-import { prisma } from "./confige/prisma";
+import { prisma } from "./config/prisma";
+import { tasksRouter } from "./routes/tasks.rout";
 app.get("/checkDB", async (req, res) => {
   const users = await prisma.user.findMany();
   res.json(users);
@@ -25,7 +28,11 @@ app.use(cookieParser());
 
 //rout-level middleware
 app.use("/auth" , authRouter)
+
 app.use("/tasks" , tasksRouter)
+
+app.use("/users",usersRouter)
+
 
 //errorHandler middleware
 app.use(notFound);

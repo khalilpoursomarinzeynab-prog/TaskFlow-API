@@ -1,8 +1,8 @@
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
-import { env } from "../confige/env";
+import { env } from "../config/env";
 import { AppError } from "../utiles/AppError";
-import { prisma } from "../confige/prisma";
+import { prisma } from "../config/prisma";
 
 
 export async function requiredAuth(req: Request, res: Response, next: NextFunction){
